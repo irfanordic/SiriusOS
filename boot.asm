@@ -54,7 +54,7 @@ gdt_init:
 
 mov ebx , hello_msg  ;
 mov edx, 0xB8000   ;
-mov ah, 0x0f
+mov ah, 0x0A
 
 
 print_loop:
@@ -65,7 +65,7 @@ print_loop:
     mov [edx], ax
 
     add ebx, 1
-    add edx, 2    
+    add edx, 2  
 
     jmp print_loop ;
 
@@ -76,7 +76,7 @@ halt:
 
 
 hello_msg:
-    db 'hello wendy , thsi is siriusOS!', 0 ;
+    db 'HELLO WENDY, this is siriusOS!', 0 ;
     
 
     
