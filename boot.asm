@@ -57,17 +57,8 @@ mov edx, 0xB8000   ;
 mov ah, 0x0A
 
 
-print_loop:
-    mov al, [ebx]
-    cmp al, 0   ;
-    je halt     ;
+call print_string ;
 
-    mov [edx], ax
-
-    add ebx, 1
-    add edx, 2  
-
-    jmp print_loop ;
 
 halt:
 
@@ -78,7 +69,22 @@ halt:
 hello_msg:
     db 'HELLO WENDY, this is siriusOS!', 0 ;
     
+print_string:
+    
+    .loop:
+        mov al, [ebx]
+        cmp al, 0   ;
+        je .done     ;
 
+        mov [edx], ax
+
+        add ebx, 1
+        add edx, 2  
+
+        jmp .loop ;
+.done:        
+    ret;
+     
     
 
 
