@@ -64,6 +64,14 @@ mov ah, 0X0E;
 call print_string;
 
 
+mov ebx , welcome_msg;
+mov edx , 0xB8280;
+mov ah , 0x0C;
+call print_string
+
+
+
+
 halt:
 
     cli         ;
@@ -75,6 +83,9 @@ hello_msg:
 
 second_msg:
     db 'kernal is loading', 0;    
+
+welcome_msg:
+    db '......welcome to siriusOS......'    
     
 print_string:
     
