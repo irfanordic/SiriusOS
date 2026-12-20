@@ -54,10 +54,14 @@ gdt_init:
 
 mov ebx , hello_msg  ;
 mov edx, 0xB8000   ;
-mov ah, 0x0A
-
-
+mov ah, 0x0A;
 call print_string ;
+
+
+mov ebx , second_msg;
+mov edx, 0XB80A0  ;
+mov ah, 0X0E;
+call print_string;
 
 
 halt:
@@ -68,6 +72,9 @@ halt:
 
 hello_msg:
     db 'HELLO WENDY, this is siriusOS!', 0 ;
+
+second_msg:
+    db 'kernal is loading', 0;    
     
 print_string:
     
