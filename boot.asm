@@ -2,6 +2,24 @@
 
 cli
 
+xor ax, ax
+mov ds, ax
+mov es, ax
+mov ss, ax
+mov sp, 0x7C00
+mov [boot_drive], dl
+
+
+mov ah, 0x02
+mov al, 1
+mov ch, 0
+mov cl, 2
+mov dh, 0
+mov dl, [boot_drive]
+mov bx, 0x7E00
+int 0x13            ; Read sector 2 into ES:BX
+jc disk_error       ; BIOS sets carry on failure
+
 lgdt [gdt_descriptor]
 
 mov eax, cr0
@@ -10,6 +28,14 @@ mov cr0, eax
 
 jmp 0x08:gdt_init
 
+disk_error:
+    mov ax, 0x0E45  ; BIOS teletype: 'E'
+    mov bx, 0x0007
+    int 0x10
+    cli
+.stop:
+    hlt
+    jmp .stop
 
 gdt_start:
     dq 0x0
@@ -59,8 +85,8 @@ call print_string ;
 
 
 mov ebx , second_msg;
-mov edx, 0XB80A0  ;
-mov ah, 0X0E;
+mov edx, 0xB80A0  ;
+mov ah, 0x0E;
 call print_string;
 
 
@@ -68,6 +94,9 @@ mov ebx , welcome_msg;
 mov edx , 0xB8280;
 mov ah , 0x0C;
 call print_string
+
+mov ebx, 0x7E00    
+call ebx
 
 
 
@@ -85,7 +114,10 @@ second_msg:
     db 'kernal is loading', 0;    
 
 welcome_msg:
-    db '......welcome to siriusOS......'    
+    db '......welcome to siriusOS......', 0;    
+
+boot_drive:
+    db 0;    
     
 print_string:
     
