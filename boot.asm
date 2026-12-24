@@ -96,7 +96,7 @@ mov ah , 0x0C;
 call print_string
 
 mov ebx, 0x7E00    
-call ebx
+jmp ebx
 
 
 
