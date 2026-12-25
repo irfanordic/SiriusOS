@@ -8,29 +8,35 @@ CFLAGS = -m32 -ffreestanding -fno-pie -fno-stack-protector -Os -Wall -Wextra
 all: run
 
 
-boot.bin: boot.asm
-	$(ASM) -f bin boot.asm -o boot.bin
-	...
+boot.bin: boot.asm kernel.bin
+	sectors=$$(( ($$(stat -c%s kernel.bin) + 511) / 512 )); \
+	$(ASM) -f bin -DKERNEL_SECTORS=$$sectors boot.asm -o boot.bin
+	
 
 stage2.o: stage2.asm
 	$(ASM) -f elf32 stage2.asm -o stage2.o
-	...
+	
 
 kernel.o: kernel.c
-	gcc $(CFLAGS) -c kernel.c -o kernel.o
+	$(CC) $(CFLAGS) -c kernel.c -o kernel.o -c vga.h
 
 kernel.elf: stage2.o kernel.o linker.ld
 
-	$(LD) -m elf_i386 -T linker.ld stage2.o kernel.o -o kernel.elf
-	...
+	$(LD) -m elf_i386 -T linker.ld stage2.o kernel.o -o kernel.elf vga.o
+	
 
 kernel.bin: kernel.elf
 	$(OBJCOPY) -O binary kernel.elf kernel.bin
-	...
+	
 
 os.img: boot.bin kernel.bin
 	cat boot.bin kernel.bin > os.img
-	...
+	truncate -s %512 os.img
+
+vga.o: vga.c vga.h
+	$(CC) $(CFLAGS) -c vga.c -o vga.o
+
+	
 
 run: os.img
 	qemu-system-i386 -drive format=raw,file=os.img
@@ -41,4 +47,4 @@ debug: os.img
 
 
 clean:
-	rm -f boot.bin stage2.bin os.img
+	rm -f boot.bin stage2.o kernel.o kernel.elf kernel.bin os.img vga.o
