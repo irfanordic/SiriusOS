@@ -11,7 +11,7 @@ mov [boot_drive], dl
 
 
 mov ah, 0x02
-mov al, KERNEL_SECTOR
+mov al, KERNEL_SECTORS
 mov ch, 0
 mov cl, 2
 mov dh, 0

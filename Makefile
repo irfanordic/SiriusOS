@@ -17,10 +17,10 @@ stage2.o: stage2.asm
 	$(ASM) -f elf32 stage2.asm -o stage2.o
 	
 
-kernel.o: kernel.c
+kernel.o: kernel.c vga.h
 	$(CC) $(CFLAGS) -c kernel.c -o kernel.o -c vga.h
 
-kernel.elf: stage2.o kernel.o linker.ld
+kernel.elf: stage2.o kernel.o linker.ld vga.o
 
 	$(LD) -m elf_i386 -T linker.ld stage2.o kernel.o -o kernel.elf vga.o
 	
