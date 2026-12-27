@@ -18,7 +18,7 @@ stage2.o: stage2.asm
 	
 
 kernel.o: kernel.c vga.h
-	$(CC) $(CFLAGS) -c kernel.c -o kernel.o -c vga.h
+	$(CC) $(CFLAGS) -c kernel.c -o kernel.o 
 
 kernel.elf: stage2.o kernel.o linker.ld vga.o
 
@@ -33,7 +33,7 @@ os.img: boot.bin kernel.bin
 	cat boot.bin kernel.bin > os.img
 	truncate -s %512 os.img
 
-vga.o: vga.c vga.h
+vga.o: vga.c vga.h io.h
 	$(CC) $(CFLAGS) -c vga.c -o vga.o
 
 	
