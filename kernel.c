@@ -31,4 +31,23 @@ void kernel_main(void)
 
     vga_set_color(VGA_BLACK, VGA_LIGHT_CYAN);
     vga_print("\nwendy@sirius:~$ ");
+
+    uint16_t position = vga_get_cursor_position();
+
+    if (position == 416)
+    {
+        vga_set_color(VGA_BLACK, VGA_LIGHT_CYAN);
+        vga_print("[ DONE ] ");
+
+        vga_set_color(VGA_BLACK, VGA_LIGHT_GREEN);
+        vga_print("Cursor Read Successfully\n");
+    }
+    else
+    {
+        vga_set_color(VGA_BLACK, VGA_LIGHT_RED);
+        vga_print("[FAIL] ");
+
+        vga_set_color(VGA_BLACK, VGA_LIGHT_RED);
+        vga_print("Cant Read Cursor Position\n");
+    }
 }

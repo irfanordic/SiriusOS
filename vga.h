@@ -35,5 +35,8 @@ void vga_clear(void);
 
 void vga_putchar(char character);
 void vga_print(const char *text);
+uint16_t vga_get_cursor_position(void);
+void vga_enable_cursor(void);
+void vga_disable_cursor(void);
 
 #endif

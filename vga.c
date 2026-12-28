@@ -98,6 +98,39 @@ void vga_putchar(char character)
     vga_update_cursor();
 }
 
+uint16_t vga_get_cursor_position(void)
+{
+    outb(0x3D4, 0x0F);
+    uint8_t low = inb(0x3D5);
+
+    outb(0x3D4, 0x0E);
+    uint8_t high = inb(0x3D5);
+
+    return (high << 8) | low;
+}
+
+void vga_disable_cursor(void)
+{
+    outb(0x3D4, 0x0A);
+
+    uint8_t value = inb(0x3D5);
+
+    value = value | (1 << 5);
+
+    outb(0x3D5, value);
+}
+
+void vga_enable_cursor(void)
+{
+    outb(0x3D4, 0x0A);
+
+    uint8_t value = inb(0x3D5);
+
+    value = value & ~(1 << 5);
+
+    outb(0x3D5, value);
+}
+
 void vga_print(const char *text)
 {
     uint32_t i = 0;
