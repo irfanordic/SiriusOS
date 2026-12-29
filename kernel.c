@@ -1,4 +1,5 @@
 #include "vga.h"
+#include "io.h"
 
 void kernel_main(void)
 {
@@ -49,5 +50,29 @@ void kernel_main(void)
 
         vga_set_color(VGA_BLACK, VGA_LIGHT_RED);
         vga_print("Cant Read Cursor Position\n");
+    }
+
+    while (1)
+    {
+        uint8_t status = inb(0x64);
+        if (status & 1)
+        {
+            uint8_t scancode = inb(0x60);
+
+            if (scancode == 0x1E)
+            {
+                vga_putchar('a');
+            }
+
+            if (scancode == 0x30)
+            {
+                vga_putchar('b');
+            }
+
+            if (scancode == 0x2E)
+            {
+                vga_putchar('c');
+            }
+        }
     }
 }
